@@ -24,7 +24,9 @@ impl RgbColor {
     /// Create from hex string
     pub fn from_hex(hex: &str) -> Option<Self> {
         let hex = hex.trim_start_matches('#');
-        if hex.len() != 6 { return None; }
+        if hex.len() != 6 {
+            return None;
+        }
         let r = u8::from_str_radix(&hex[0..2], 16).ok()?;
         let g = u8::from_str_radix(&hex[2..4], 16).ok()?;
         let b = u8::from_str_radix(&hex[4..6], 16).ok()?;
@@ -40,7 +42,11 @@ impl RgbColor {
     pub fn luminance(&self) -> f64 {
         fn channel(c: u8) -> f64 {
             let v = c as f64 / 255.0;
-            if v <= 0.03928 { v / 12.92 } else { ((v + 0.055) / 1.055).powf(2.4) }
+            if v <= 0.03928 {
+                v / 12.92
+            } else {
+                ((v + 0.055) / 1.055).powf(2.4)
+            }
         }
         0.2126 * channel(self.r) + 0.7152 * channel(self.g) + 0.0722 * channel(self.b)
     }
@@ -70,7 +76,9 @@ pub struct ThemeSupport {
 
 impl ThemeSupport {
     /// Create new theme support
-    pub fn new() -> Self { Self::default() }
+    pub fn new() -> Self {
+        Self::default()
+    }
 
     /// Resolve effective dark mode
     pub fn resolve_mode(&self) -> bool {
@@ -109,9 +117,17 @@ impl ThemeSupport {
     pub fn auto_foreground(&self, bg_hex: &str) -> Option<String> {
         let bg = RgbColor::from_hex(bg_hex)?;
         let fg = if bg.is_dark() {
-            RgbColor { r: 0xFF, g: 0xFF, b: 0xFF }
+            RgbColor {
+                r: 0xFF,
+                g: 0xFF,
+                b: 0xFF,
+            }
         } else {
-            RgbColor { r: 0x1A, g: 0x1A, b: 0x2E }
+            RgbColor {
+                r: 0x1A,
+                g: 0x1A,
+                b: 0x2E,
+            }
         };
         Some(fg.to_hex())
     }
@@ -183,10 +199,10 @@ mod tests {
         let mut ts = ThemeSupport::new();
         ts.set_system_dark(true);
         assert!(ts.is_dark());
-        
+
         ts.set_preference(ColorSchemePreference::ForceLight);
         assert!(!ts.is_dark());
-        
+
         ts.set_preference(ColorSchemePreference::ForceDark);
         assert!(ts.is_dark());
     }
@@ -196,7 +212,7 @@ mod tests {
         let ts = ThemeSupport::new();
         let fg_dark_bg = ts.auto_foreground("#000000").unwrap();
         assert_eq!(fg_dark_bg, "#FFFFFF"); // light text on dark bg
-        
+
         let fg_light_bg = ts.auto_foreground("#FFFFFF").unwrap();
         assert_eq!(fg_light_bg, "#1A1A2E"); // dark text on light bg
     }
@@ -206,7 +222,7 @@ mod tests {
         let ts = ThemeSupport::new();
         assert!(ts.meets_aa("#FFFFFF", "#000000")); // high contrast
         assert!(!ts.meets_aa("#777777", "#888888")); // low contrast
-        
+
         let ratio = ts.check_contrast("#FFFFFF", "#000000").unwrap();
         assert!(ratio > 20.0);
     }
