@@ -153,7 +153,7 @@ mod tests {
 
     #[test]
     fn test_color_scheme_preference() {
-        let prefs = vec![
+        let prefs = [
             ColorSchemePreference::Default,
             ColorSchemePreference::ForceDark,
             ColorSchemePreference::ForceLight,
