@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! SigmaOS-theme-support — Theme support utilities for SigmaOS.
 
 /// Color scheme preference
