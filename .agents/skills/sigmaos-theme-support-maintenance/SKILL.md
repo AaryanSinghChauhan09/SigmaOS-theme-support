@@ -1,6 +1,6 @@
 ---
 name: sigmaos-theme-support-maintenance
-description: Maintain SigmaOS-theme-support (system): libadwaita/GTK theme bridge
+description: "Maintain SigmaOS-theme-support (system): libadwaita/GTK theme bridge"
 ---
 
 # SigmaOS-theme-support Maintenance & Parity Skill
