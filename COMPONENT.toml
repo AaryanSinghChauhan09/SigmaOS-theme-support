@@ -5,5 +5,9 @@ description = "libadwaita/GTK theme bridge"
 contracts = ['theme-support-libadwaita', 'portal-color-scheme-listener', 'css-injector']
 upstream_inspirations = ['https://github.com/linuxmint/libadwaita']
 
+[contract]
+provides = ["sigmaos-theme-support"]
+depends_on = []
+
 [maturity]
 status = "implemented"
