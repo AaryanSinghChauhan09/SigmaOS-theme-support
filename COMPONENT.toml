@@ -10,4 +10,4 @@ provides = ["sigmaos-theme-support"]
 depends_on = []
 
 [maturity]
-status = "implemented"
+status = "Implemented"
