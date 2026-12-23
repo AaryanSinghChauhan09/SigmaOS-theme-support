@@ -5,7 +5,7 @@ description = "libadwaita/GTK theme bridge"
 language = "rust"
 license = "GPL-3.0-or-later"
 contracts = ['theme-support-libadwaita', 'portal-color-scheme-listener', 'css-injector']
-upstream_inspirations = ['https://github.com/linuxmint/libadwaita']
+upstream = ["https://github.com/linuxmint/libadwaita"]
 
 [contract]
 provides = ["sigmaos-theme-support"]
