@@ -20,7 +20,7 @@ Use this skill whenever modifying `SigmaOS-theme-support` code, tests, manifests
 | **Language** | unknown |
 | **License** | GPL-3.0-or-later |
 | **Tier** | Tier 2 |
-| **Provides** | None declared |
+| **Provides** | "sigmaos-theme-support" |
 | **Depends on** | None declared |
 
 ## 2. Current Status
