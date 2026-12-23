@@ -1,9 +1,9 @@
 # SigmaOS-theme-support
 
 - **Description:** libadwaita/GTK theme bridge
-- **Language:** Rust · **Maturity:** implemented
+- **Language:** Rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 1 source file(s), ~237 non-empty LOC
-- **Tests:** none detected
+- **Tests:** inline/unit tests detected
 - **Provides:** `sigmaos-theme-support`
 
 ## Quick start
